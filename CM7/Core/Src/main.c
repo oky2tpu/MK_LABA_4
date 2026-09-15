@@ -22,7 +22,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-int a,b,c,d;
+
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,6 +47,7 @@ int a,b,c,d;
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+int d = 0;
 
 /* USER CODE END PV */
 
@@ -89,7 +91,7 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-
+  int pin = 12;
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -127,42 +129,86 @@ Error_Handler();
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  if (HAL_GPIO_ReadPin(Button_GPIO_Port, Button_Pin)== 1){
-		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,  GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,  GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,  GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,  GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin,  GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin,  GPIO_PIN_SET);
-		  HAL_Delay(500);
-	  }
-	  else{
-		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_RESET);
-		  HAL_Delay(500);
-		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
-		  HAL_Delay(500);
-	  }
+//	  if (HAL_GPIO_ReadPin(Button_GPIO_Port, Button_Pin)== 1){
+//		  for (int32_t pin = GPIO_PIN_12; pin <= GPIO_PIN_15; pin <<1 ){
+//			  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, pin, GPIO_PIN_RESET);
+//			  HAL_Delay(500);
+//			  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, pin, GPIO_PIN_SET);
+//			  HAL_Delay(500);
+//		  }
+//		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,  GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,  GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,  GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,  GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin,  GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin,  GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//	  }
+//	  else{
+//		  for (int32_t pin = GPIO_PIN_15; pin >= GPIO_PIN_12; pin >>1 ){
+//		  			  HAL_GPIO_WritePin(LED_5_GPIO_Port, pin, GPIO_PIN_RESET);
+//		  			  HAL_Delay(500);
+//		  			  HAL_GPIO_WritePin(LED_5_GPIO_Port, pin, GPIO_PIN_SET);
+//		  			  HAL_Delay(500);
+//		  		  }
+//		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin, GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_5_GPIO_Port, LED_5_Pin, GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin, GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin, GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin, GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_RESET);
+//		  HAL_Delay(500);
+//		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
+//		  HAL_Delay(500);
+//	  }
+
+	  HAL_GPIO_TogglePin(GPIOI, (uint16_t)(1U << pin));
+	  HAL_Delay(500);
+	  HAL_GPIO_TogglePin(GPIOI, (uint16_t)(1U << pin));
+	  HAL_Delay(500);
+	  if ( d == 0){
+		  pin++;
+		  if(pin>15)  pin = 12;}
+		  else{
+			  pin--;
+			  if(pin<12) pin = 15;
+		  }
+
+
+
+//	  if ( d == 0){
+//		  for (int32_t pin = GPIO_PIN_12; pin <= GPIO_PIN_15; pin <<=1 ){
+//		  	  			HAL_GPIO_TogglePin(GPIOI, pin);
+//		  	  			HAL_Delay(500);
+//		  	  			HAL_GPIO_TogglePin(GPIOI, pin);
+//		  	  			HAL_Delay(500);
+//		  	  		}
+//	  }
+//
+//	  if (d == 1){
+//	  		for (int32_t pin = GPIO_PIN_15; pin >= GPIO_PIN_12; pin >>=1 ){
+//	  			HAL_GPIO_TogglePin(GPIOI, pin);
+//	  			HAL_Delay(500);
+//	  			HAL_GPIO_TogglePin(GPIOI, pin);
+//	  			HAL_Delay(500);
+//	  		}
+//	  	}
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -241,11 +287,11 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOH_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|LED_3_Pin|LED_4_Pin|LED_5_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|LED_3_Pin|LED_4_Pin|LED_5_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin : Button_Pin */
   GPIO_InitStruct.Pin = Button_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(Button_GPIO_Port, &GPIO_InitStruct);
 
@@ -255,6 +301,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
 }
 
