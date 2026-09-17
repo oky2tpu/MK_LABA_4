@@ -233,11 +233,8 @@ Error_Handler();
 	          HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_SET);
 	          }
 	       HAL_Delay(1);
-//	              for (int t = 0; t < 10; t++){
-//	              }
 
-
-	              }
+	     }
 
     /* USER CODE END WHILE */
 
