@@ -48,7 +48,7 @@
 
 /* USER CODE BEGIN PV */
 int d = 0;
-
+uint8_t bright = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -60,7 +60,16 @@ static void MX_GPIO_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
+	if (GPIO_Pin == Button_Pin){
+		bright++;
+		if (bright > 9){
+			bright = 0;
+		}
+	}
 
+
+}
 /* USER CODE END 0 */
 
 /**
@@ -92,6 +101,8 @@ int main(void)
 
   /* USER CODE BEGIN Init */
   int pin = 12;
+  uint16_t pins = GREEN_LED_Pin | LED_3_Pin | LED_4_Pin | LED_5_Pin;
+//  HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_RESET);
   /* USER CODE END Init */
 
   /* Configure the system clock */
@@ -177,18 +188,20 @@ Error_Handler();
 //		  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin, GPIO_PIN_SET);
 //		  HAL_Delay(500);
 //	  }
+// ex 34
+//	  HAL_GPIO_TogglePin(GPIOI, (uint16_t)(1U << pin));
+//	  HAL_Delay(500);
+//	  HAL_GPIO_TogglePin(GPIOI, (uint16_t)(1U << pin));
+//	  HAL_Delay(500);
+//	  if ( d == 0){
+//		  pin++;
+//		  if(pin>15)  pin = 12;}
+//		  else{
+//			  pin--;
+//			  if(pin<12) pin = 15;
+//		  }
 
-	  HAL_GPIO_TogglePin(GPIOI, (uint16_t)(1U << pin));
-	  HAL_Delay(500);
-	  HAL_GPIO_TogglePin(GPIOI, (uint16_t)(1U << pin));
-	  HAL_Delay(500);
-	  if ( d == 0){
-		  pin++;
-		  if(pin>15)  pin = 12;}
-		  else{
-			  pin--;
-			  if(pin<12) pin = 15;
-		  }
+// ex 36
 
 
 
@@ -209,6 +222,23 @@ Error_Handler();
 //	  			HAL_Delay(500);
 //	  		}
 //	  	}
+
+
+
+	  for (int i = 0; i < 10; i++){
+		  if (i < bright){
+			  HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_RESET);
+	          }
+	      else{
+	          HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_SET);
+	          }
+	       HAL_Delay(1);
+//	              for (int t = 0; t < 10; t++){
+//	              }
+
+
+	              }
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -220,6 +250,7 @@ Error_Handler();
   * @brief System Clock Configuration
   * @retval None
   */
+
 void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
