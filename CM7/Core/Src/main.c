@@ -48,6 +48,7 @@
 
 /* USER CODE BEGIN PV */
 int d = 0;
+uint32_t a;
 uint8_t bright = 0;
 /* USER CODE END PV */
 
@@ -55,21 +56,23 @@ uint8_t bright = 0;
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
-
+void MakePulse(Pin_PulseTypeDef* str);
+HAL_StatusTypeDef Carousel(CarouselTypeDef* str);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
-	if (GPIO_Pin == Button_Pin){
-		bright++;
-		if (bright > 9){
-			bright = 0;
-		}
-	}
+//void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
+//	if (GPIO_Pin == Button_Pin){
+//		bright++;
+//		if (bright > 9){
+//			bright = 0;
+//		}
+//	}
+//
+//
+//}
 
-
-}
 /* USER CODE END 0 */
 
 /**
@@ -79,7 +82,17 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin){
 int main(void)
 {
   /* USER CODE BEGIN 1 */
+//	Pin_PulseTypeDef FirstStr;
+//	FirstStr.Pins = 12;
+//	FirstStr.Pulse = 1000;
+//	FirstStr.Pause = 1000;
+//	FirstStr.Amount = 4;
 
+	CarouselTypeDef SecondStr;
+	SecondStr.GPIOx = GPIOI;
+	SecondStr.First_pin = 15;
+	SecondStr.Switching_time = 500;
+	SecondStr.Step = 3;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
@@ -100,8 +113,9 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
-  int pin = 12;
-  uint16_t pins = GREEN_LED_Pin | LED_3_Pin | LED_4_Pin | LED_5_Pin;
+//  int pin = 12;
+//  uint16_t pins = GREEN_LED_Pin | LED_3_Pin | LED_4_Pin | LED_5_Pin;
+
 //  HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_RESET);
   /* USER CODE END Init */
 
@@ -133,7 +147,18 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
+//  LL_GPIO_SetPinMode(GPIOI, LL_GPIO_PIN_13, LL_GPIO_MODE_OUTPUT);
+//  LL_GPIO_SetPinMode(GPIOI, LL_GPIO_PIN_15, LL_GPIO_MODE_OUTPUT);
+//  LL_GPIO_SetPinSpeed(GPIOI, LL_GPIO_PIN_13, LL_GPIO_SPEED_FREQ_LOW);
+//  LL_GPIO_SetPinSpeed(GPIOI, LL_GPIO_PIN_15, LL_GPIO_SPEED_FREQ_LOW);
+//  LL_GPIO_SetPinOutputType(GPIOI, LL_GPIO_PIN_13, LL_GPIO_OUTPUT_PUSHPULL);
+//  LL_GPIO_SetPinOutputType(GPIOI, LL_GPIO_PIN_15, LL_GPIO_OUTPUT_PUSHPULL);
+//  LL_GPIO_SetPinPull(GPIOI, LL_GPIO_PIN_13, LL_GPIO_PULL_NO);
+//  LL_GPIO_SetPinPull(GPIOI, LL_GPIO_PIN_15, LL_GPIO_PULL_NO);
+//     uint16_t pins= LL_GPIO_PIN_12 | LL_GPIO_PIN_13 |LL_GPIO_PIN_14 | LL_GPIO_PIN_15;
 
+//  MakePulse(&FirstStr);
+//  GPIOI->ODR &= ~(1 << FirstStr.Pins);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -223,19 +248,32 @@ Error_Handler();
 //	  		}
 //	  	}
 
+//ex36
 
-
-	  for (int i = 0; i < 10; i++){
-		  if (i < bright){
-			  HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_RESET);
-	          }
-	      else{
-	          HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_SET);
-	          }
-	       HAL_Delay(1);
-
-	     }
-
+//	  for (int i = 0; i < 10; i++){
+//		  if (i < bright){
+//			  HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_RESET);
+//	          }
+//	      else{
+//	          HAL_GPIO_WritePin(GPIOI, pins, GPIO_PIN_SET);
+//	          }
+//	       HAL_Delay(1);
+//
+//	     }
+// ex 44
+//	  for (int i=0; i<50;i++){
+//	  LL_GPIO_SetOutputPin(GPIOI, pins);
+//	  LL_mDelay(10-t);
+//	  LL_GPIO_ResetOutputPin(GPIOI, pins);
+//	  LL_mDelay(t);
+//	  }
+//	  t++;
+//	  if (t==10){
+//		  t=0;
+//	  }
+//
+//	  LL_GPIO_ResetOutputPin(GPIOI, pins);
+	HAL_StatusTypeDef status = Carousel(&SecondStr);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -247,7 +285,6 @@ Error_Handler();
   * @brief System Clock Configuration
   * @retval None
   */
-
 void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
@@ -310,33 +347,73 @@ static void MX_GPIO_Init(void)
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPIOC_CLK_ENABLE();
   __HAL_RCC_GPIOI_CLK_ENABLE();
   __HAL_RCC_GPIOH_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|LED_3_Pin|LED_4_Pin|LED_5_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|LED3_Pin|LED_4_Pin|LED5_Pin, GPIO_PIN_SET);
 
-  /*Configure GPIO pin : Button_Pin */
-  GPIO_InitStruct.Pin = Button_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(Button_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : GREEN_LED_Pin LED_3_Pin LED_4_Pin LED_5_Pin */
-  GPIO_InitStruct.Pin = GREEN_LED_Pin|LED_3_Pin|LED_4_Pin|LED_5_Pin;
+  /*Configure GPIO pins : GREEN_LED_Pin LED3_Pin LED_4_Pin LED5_Pin */
+  GPIO_InitStruct.Pin = GREEN_LED_Pin|LED3_Pin|LED_4_Pin|LED5_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
 
-  /* EXTI interrupt init*/
-  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
-
 }
 
 /* USER CODE BEGIN 4 */
+void MakePulse(Pin_PulseTypeDef* str)
+{
+	for (uint8_t i = 0; i< str->Amount; i++){
+		GPIOI->ODR&= ~(1<<str->Pins);
+		HAL_Delay(str->Pulse);
+		GPIOI->ODR |= (1 << str->Pins);
+		HAL_Delay(str->Pause);
+	}
+
+}
+HAL_StatusTypeDef Carousel(CarouselTypeDef* str){
+	if (str->First_pin > 15 || str->Step == 0)
+	{
+	    return HAL_ERROR;
+	 }
+
+    	if (str->First_pin > 15)
+	    {
+	         return HAL_ERROR;
+	     }
+
+    for (uint8_t i = 0; i < 4; i++)
+    {
+        uint16_t pin = str->First_pin + i * str->Step;
+        if (pin>15){
+        	break;
+        }
+        HAL_GPIO_WritePin(str->GPIOx, (uint16_t)(1U << pin), GPIO_PIN_RESET);
+        HAL_Delay(str->Switching_time);
+        HAL_GPIO_WritePin(str->GPIOx, (uint16_t)(1U << pin), GPIO_PIN_SET);
+        }
+    return HAL_OK;
+
+//    static uint8_t current_pin = 0;
+//        static uint8_t is_initialized = 0;
+//        if (!is_initialized) {
+//                current_pin = str->First_pin;
+//                is_initialized = 1;
+//            }
+//        if (current_pin > 15) {
+//                return HAL_ERROR;
+//            }
+//        HAL_GPIO_WritePin(str->GPIOx, (1 << current_pin), GPIO_PIN_RESET);
+//        HAL_Delay(str->Switching_time);
+//        HAL_GPIO_WritePin(str->GPIOx, (1 << current_pin), GPIO_PIN_SET);
+//        current_pin += str->Step;
+//        if (current_pin > 15) {
+//               return HAL_ERROR;
+//           }
+//        return HAL_OK;
+}
 
 /* USER CODE END 4 */
 

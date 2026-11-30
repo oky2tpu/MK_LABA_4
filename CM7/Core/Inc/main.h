@@ -37,7 +37,21 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 /* USER CODE BEGIN ET */
+typedef struct
+{
+uint8_t Pins;
+uint16_t Pulse;
+uint16_t Pause;
+uint8_t Amount;
+}Pin_PulseTypeDef;
 
+typedef struct
+{
+	GPIO_TypeDef *GPIOx;
+	uint8_t First_pin;
+	uint16_t Switching_time;
+	uint8_t Step;
+}CarouselTypeDef;
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
@@ -58,17 +72,14 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define Button_Pin GPIO_PIN_13
-#define Button_GPIO_Port GPIOC
-#define Button_EXTI_IRQn EXTI15_10_IRQn
 #define GREEN_LED_Pin GPIO_PIN_12
 #define GREEN_LED_GPIO_Port GPIOI
-#define LED_3_Pin GPIO_PIN_13
-#define LED_3_GPIO_Port GPIOI
+#define LED3_Pin GPIO_PIN_13
+#define LED3_GPIO_Port GPIOI
 #define LED_4_Pin GPIO_PIN_14
 #define LED_4_GPIO_Port GPIOI
-#define LED_5_Pin GPIO_PIN_15
-#define LED_5_GPIO_Port GPIOI
+#define LED5_Pin GPIO_PIN_15
+#define LED5_GPIO_Port GPIOI
 /* USER CODE BEGIN Private defines */
 
 /* USER CODE END Private defines */
