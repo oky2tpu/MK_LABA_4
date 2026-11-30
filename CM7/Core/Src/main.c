@@ -50,6 +50,7 @@
 int d = 0;
 uint32_t a;
 uint8_t bright = 0;
+uint32_t probuem_github = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
