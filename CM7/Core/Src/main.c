@@ -53,6 +53,7 @@ uint8_t bright = 0;
 uint32_t probuem_github = 0;
 uint32_t probuem_github_2 = 0;
 uint32_t probuem_github_3 = 0;
+uint32_t probuem_github_4 = 4;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
